@@ -1,7 +1,26 @@
 window.TA_DATA = {
-  "updated": "2026-12-10 05:46 UTC",
+  "updated": "2026-12-10 06:00 UTC",
   "symbol": "XAUUSD",
   "signals": [
+    {
+      "time": "2026-12-10 06:00:45",
+      "symbol": "XAUUSD",
+      "timeframe": "M5",
+      "action": "NO_TRADE",
+      "strategy": "breakout",
+      "trend": "SIDEWAYS",
+      "strength": "WEAK",
+      "price": 3781.11233,
+      "ema20": 3789.2703,
+      "ema50": 3789.92491,
+      "ema200": 3792.47941,
+      "adx": 22.84,
+      "atr": 5.61911,
+      "rsi": 39.94,
+      "pattern": "",
+      "reason": "Chua pha vo dinh/day 20 nen",
+      "notified": false
+    },
     {
       "time": "2026-08-05 15:00 UTC",
       "candle_time": "2026-08-05 14:45:00",
