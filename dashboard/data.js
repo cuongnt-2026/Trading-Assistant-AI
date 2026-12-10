@@ -1,5 +1,5 @@
 window.TA_DATA = {
-  "updated": "2026-12-10 05:32 UTC",
+  "updated": "2026-12-10 05:46 UTC",
   "symbol": "XAUUSD",
   "signals": [
     {
