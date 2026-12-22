@@ -288,6 +288,23 @@ def _send_test_mail(cfg, notifier):
     print("MAIL THU (EMA Trend Watch - triple) -> {}".format("DA GUI OK" if ok4 else "THAT BAI/khong co notifier"))
 
 
+def _flag_mail_failure(notifier):
+    """Mail loi -> dat MAIL_FAILED=1 de buoc cuoi workflow bao DO (GitHub tu gui mail
+    bao loi). Truoc 2026-12-22 bot van bao xanh khi Gmail tu choi dang nhap -> mat tin
+    hieu hon 1 thang (tu 17/11) ma khong ai biet. Khong exit(1) ngay tai day vi buoc
+    "Luu trang thai" con phai chay."""
+    failed = 1 if notifier is None else getattr(notifier, "failed", 0)
+    if not failed:
+        return False
+    print("::error::KHONG GUI DUOC MAIL - kiem tra secret GMAIL_APP_PASSWORD "
+          "(App Password co the da bi Google thu hoi)")
+    env_file = os.getenv("GITHUB_ENV")
+    if env_file:
+        with open(env_file, "a", encoding="utf-8") as f:
+            f.write("MAIL_FAILED=1\n")
+    return True
+
+
 def write_dashboard(snapshot, signals_log, path="dashboard/data.js", ematrend_stats=None):
     """Ghi dashboard/data.js: trang thai hien tai + lich su lenh (Win/Loss + ke hoach)
     + thong ke "dung/sai" cho EMA Trend Watch (ematrend_stats, xem
@@ -743,6 +760,7 @@ def main():
 
     if os.getenv("FORCE_TEST_MAIL", "").strip().lower() in ("1", "true"):
         _send_test_mail(cfg, notifier)
+        _flag_mail_failure(notifier)
         return
 
     min_conf = cfg.min_confidence
@@ -971,6 +989,7 @@ def main():
         write_dashboard(snapshot, signals_log, cfg.dashboard_data, ematrend_stats=ematrend_stats)
     except Exception as e:
         print("[WARN] ghi dashboard loi:", e)
+    _flag_mail_failure(notifier)
     print("Xong. Da gui {} tin hieu.".format(sent))
 
 

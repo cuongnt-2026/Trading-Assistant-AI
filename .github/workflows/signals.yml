@@ -109,3 +109,9 @@ jobs:
           git commit -m "update signal state [skip ci]"
           git pull --rebase -X ours origin main || true
           git push && echo "PUSH OK" || echo "PUSH FAIL - vao Settings > Actions > General > Workflow permissions = Read and write"
+      # Chay SAU khi luu trang thai: mail loi -> job DO -> GitHub gui mail bao loi.
+      - name: Bao dong neu gui mail that bai
+        if: env.MAIL_FAILED == '1'
+        run: |
+          echo "::error::Gui mail that bai - cap nhat secret GMAIL_APP_PASSWORD"
+          exit 1
